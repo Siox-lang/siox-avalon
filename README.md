@@ -39,4 +39,4 @@ Each `*_test.siox` drives an endpoint or component from a testbench:
 sioxc --std <sioxc>/std --test mm_test.siox -o mm_test && ./mm_test
 ```
 
-Needs a `sioxc` with Siox-lang/sioxc#69: arrays of view ports.
+Needs a `sioxc` with Siox-lang/sioxc#1091 (2026-12-27) or later.

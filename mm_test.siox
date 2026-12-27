@@ -6,8 +6,8 @@ use avalon::mm::{AvalonMm, Agent, OKAY};
 // A one-register Agent with a read latency of one cycle.
 entity Register { clk: Bit in, bus: AvalonMm<4, 32> Agent }
 impl Register {
-    let value: unsigned[32] = 0;
-    let readdata: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
+    let readdata: unsigned<32> = 0;
     let valid: Bit = '0';
     step: process {
         if clk.rising() {

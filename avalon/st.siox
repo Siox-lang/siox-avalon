@@ -10,7 +10,7 @@ module avalon::st;
 use std::bits::unsigned;
 
 pub struct AvalonSt<D: integer> {
-    pub data: unsigned[D],
+    pub data: unsigned<D>,
     pub valid: Bit,
     pub ready: Bit,
     pub startofpacket: Bit,

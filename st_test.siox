@@ -5,11 +5,11 @@ use avalon::st::{AvalonSt, Sink};
 
 // Counts the beats of each packet and publishes the length at its end.
 entity PacketLength { clk: Bit in, bus: AvalonSt<8> Sink,
-                      length: unsigned[8] out, packets: unsigned[8] out }
+                      length: unsigned<8> out, packets: unsigned<8> out }
 impl PacketLength {
-    let beats: unsigned[8] = 0;
-    let last: unsigned[8] = 0;
-    let count: unsigned[8] = 0;
+    let beats: unsigned<8> = 0;
+    let last: unsigned<8> = 0;
+    let count: unsigned<8> = 0;
     step: process {
         if clk.rising() {
             if bus.valid {
@@ -35,8 +35,8 @@ entity AvalonStTest {}
 impl AvalonStTest {
     let clk: Bit = '0';
     let bus: AvalonSt<8>;
-    let length: unsigned[8];
-    let packets: unsigned[8];
+    let length: unsigned<8>;
+    let packets: unsigned<8>;
     let dut: PacketLength = { .clk = clk, .bus = bus, .length = length, .packets = packets };
 
     bus.valid = '1';

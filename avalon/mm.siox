@@ -10,15 +10,15 @@ module avalon::mm;
 use std::bits::unsigned;
 
 pub struct AvalonMm<A: integer, D: integer> {
-    pub address: unsigned[A],
-    pub byteenable: unsigned[D / 8],
+    pub address: unsigned<A>,
+    pub byteenable: unsigned<D / 8>,
     pub read: Bit,
     pub write: Bit,
-    pub writedata: unsigned[D],
-    pub readdata: unsigned[D],
+    pub writedata: unsigned<D>,
+    pub readdata: unsigned<D>,
     pub readdatavalid: Bit,
     pub waitrequest: Bit,
-    pub response: unsigned[2]
+    pub response: unsigned<2>
 }
 
 pub view Host<A: integer, D: integer> for AvalonMm<A, D> {
@@ -45,12 +45,12 @@ pub const DECODEERROR: integer = 3;
 pub entity Interconnect<A: integer, D: integer, N: integer, REGION: integer> {
     clk: Bit in,
     up: AvalonMm<A, D> Agent,
-    down: AvalonMm<A, D>[N] Host
+    down: [AvalonMm<A, D>; N] Host
 }
 
 impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, REGION> {
-    let index: unsigned[A];
-    let owner: unsigned[A] = 0;
+    let index: unsigned<A>;
+    let owner: unsigned<A> = 0;
     let unmapped_read: Bit = '0';
     index = up.address >> REGION;
 
