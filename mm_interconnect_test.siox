@@ -6,8 +6,8 @@ use avalon::mm::{AvalonMm, Agent, Interconnect, OKAY, DECODEERROR};
 // A one-register Agent with a read latency of one cycle.
 entity Register { clk: Bit in, bus: AvalonMm<8, 32> Agent }
 impl Register {
-    let value: unsigned[32] = 0;
-    let readdata: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
+    let readdata: unsigned<32> = 0;
     let valid: Bit = '0';
     step: process {
         if clk.rising() {
@@ -27,7 +27,7 @@ impl Register {
 // Two registers behind the interconnect, 16 bytes apart.
 entity System { clk: Bit in, up: AvalonMm<8, 32> Agent }
 impl System {
-    let down: AvalonMm<8, 32>[2];
+    let down: [AvalonMm<8, 32>; 2];
     let bus: Interconnect<8, 32, 2, 4> = { .clk = clk, .up = up, .down = down };
     let r0: Register = { .clk = clk, .bus = down[0] };
     let r1: Register = { .clk = clk, .bus = down[1] };
